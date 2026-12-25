@@ -21,7 +21,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: |
+      - name: Verify partnership form and prepare site
+        run: |
+          grep -Fq 'action="https://formspree.io/f/mkjbkobn" method="post"' index.html
           mkdir _site
           cp index.html _site/
       - uses: actions/upload-pages-artifact@v3
