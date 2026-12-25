@@ -2,7 +2,7 @@ name: Deploy Even Tour to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: [index.html, .github/workflows/pages.yml]
+    paths: [index.html, ads.txt, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
         run: |
           grep -Fq 'action="https://formspree.io/f/mkjbkobn" method="post"' index.html
           mkdir _site
-          cp index.html _site/
+          cp index.html ads.txt _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
